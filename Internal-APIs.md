@@ -1,2 +1,2 @@
-* [Card device]
-* [Database]
+* [[Card device]]
+* [[Database]]
