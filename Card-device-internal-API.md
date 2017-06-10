@@ -19,7 +19,6 @@ These are all static and so can be called from wherever you have a `Context` han
 
 Results are returned as broadcast messages, so you'll need to register a receiver like so:
 
-```
     // In your activity:
     private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
         @Override
@@ -43,7 +42,6 @@ Results are returned as broadcast messages, so you'll need to register a receive
     intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
     intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
     LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
-```
 
 
 # `CardData` Objects
