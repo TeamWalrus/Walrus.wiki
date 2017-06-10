@@ -3,7 +3,7 @@ The `CardDeviceService` deals with interactions with card I/O devices. It deals 
 
 # Actions
 
-All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.). They all return an *operation ID*, an incrementing integer that can be used to correlate invocations to their corresponding result intents (though its `CardDeviceService.EXTRA_OPERATION_ID` extra).
+All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.). They all return an *operation ID*, an integer that can be used to correlate invocations to their corresponding result intents. This operation ID is returned in a result intent through its `CardDeviceService.EXTRA_OPERATION_ID` extra.
 
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
