@@ -1,4 +1,4 @@
-The Card device service `CardDeviceService` deals with interactions between card I/O devices. It deals with `CardData` objects, which is an interface representing card-type specific data.
+The `CardDeviceService` deals with interactions with card I/O devices. It deals with `CardData` objects, which is an interface representing card-type specific data (HID, Mifare, etc.).
 
 
 # Action-initating Methods
@@ -48,4 +48,4 @@ LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, inte
 # `CardData` Objects
 
 * `getType` returns a human-readable description of the card type.
-* `textualView` returns a human-readable string of the card data. This is only for display purposes; you can't write cards with this string alone.
+* `getHumanReadable` returns a human-readable string of the card data. This is only for display purposes; you can't write cards with this string alone.
