@@ -1,2 +1,2 @@
-* [[Card device internal API]]
-* [[Database internal API]]
+* [[Card device]]
+* [[Database]]
