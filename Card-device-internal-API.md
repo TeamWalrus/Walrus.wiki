@@ -12,3 +12,6 @@ The Card device service `CardDeviceService` deals with interactions between card
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
 # `CardData` objects
+
+* `getType` returns a human-readable description of the card type
+* `textualView` returns a human-readable string of the card data. This is only for display purposes; you can't write cards with this string alone.
