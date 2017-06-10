@@ -12,14 +12,12 @@ All the action initiating methods are static and so can be called from wherever 
 `CardDeviceService.startCardDataRead(context)`
 
 Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` with the following extras:
-
 - `CardDeviceService.EXTRA_CARD_DATA`: `CardData` read (or null on error)
 
 ## Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
 Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` with the following extras:
-
 - `CardDeviceService.EXTRA_CARD_WRITE_RESULT`: `boolean` whether or not the write succeeded.
 
 
