@@ -1,9 +1,9 @@
 The `CardDeviceService` deals with interactions with card I/O devices. It deals with `CardData` objects, which is an interface representing card-type specific data (HID, Mifare, etc.).
 
 
-# Action-initating Methods
+# Actions
 
-These are all static and so can be called from wherever you have a `Context` handy (activity, etc.)
+All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.)
 
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
