@@ -3,13 +3,17 @@ The `CardDeviceService` deals with interactions with card I/O devices. It deals 
 
 # Actions
 
-All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.)
+All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.). They all return an *operation ID*, an incrementing integer that can be used to correlate invocations to their corresponding result intents (though its `CardDeviceService.EXTRA_OPERATION_ID` extra).
 
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
 
 ## Read a card
 `CardDeviceService.startCardDataRead(context)`
+
+Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` with the following extras:
+
+- `CardDeviceService.EXTRA_CARD_DATA`: `CardData` read (or null on error)
 
 ## Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
@@ -44,6 +48,9 @@ intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
 intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
 LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
 ```
+
+All result intents have the `CardDeviceService.EXTRA_OPERATION_ID` extra, described above.
+
 
 # `CardData` Objects
 
