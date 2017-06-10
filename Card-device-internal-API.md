@@ -17,32 +17,33 @@ These are all static and so can be called from wherever you have a `Context` han
 
 # Getting Results
 
-Results are returned as broadcast messages, so you'll need to register a receiver like so:
+Results are returned as broadcast messages, so you'll need to register a receiver like this:
 
-    // In your activity:
-    private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
+```java
+// In your activity:
+private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
-            switch (intent.getAction()) {
-                case CardDeviceService.ACTION_DEVICE_CHANGE: {
-                    // ...
-                    break;
-                }
+                switch (intent.getAction()) {
+                        case CardDeviceService.ACTION_DEVICE_CHANGE: {
+                                // ...
+                                break;
+                        }
 
-                case CardDeviceService.ACTION_READ_CARD_DATA_RESULT: {
-                    // ...
-                    break;
+                        case CardDeviceService.ACTION_READ_CARD_DATA_RESULT: {
+                                // ...
+                                break;
+                        }
                 }
-            }
         }
-    };
+};
 
-    // In your onCreate, etc.:
-    IntentFilter intentFilter = new IntentFilter();
-    intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
-    intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
-    LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
-
+// In your onCreate, etc.:
+IntentFilter intentFilter = new IntentFilter();
+intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
+intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
+LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
+```
 
 # `CardData` Objects
 
