@@ -2,6 +2,8 @@ The Card device service `CardDeviceService` deals with interactions between card
 
 # Methods
 
+These are all static and so can be called from wherever you have a `Context` handy (activity, etc.)
+
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
 
