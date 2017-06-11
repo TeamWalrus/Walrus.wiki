@@ -8,6 +8,10 @@ All the action initiating methods are static and so can be called from wherever 
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
 
+If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHANGE` broadcast intent is sent (per addition/removal) with the following extras:
+- `CardDeviceService.EXTRA_DEVICE_WAS_ADDED`, type `boolean`: whether or not the device was added or removed.
+- `CardDeviceService.EXTRA_DEVICE_NAME`, type `String`: friendly device name.
+
 ## Read a card
 `CardDeviceService.startCardDataRead(context)`
 
