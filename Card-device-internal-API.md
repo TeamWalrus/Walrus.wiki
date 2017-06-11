@@ -1,9 +1,9 @@
-The `CardDeviceService` handles interactions with card I/O devices. It deals with `CardData` objects; an interface representing card-type specific data (HID, ISO14443A, etc.).
+The `CardDeviceService` handles interactions with card I/O devices. It deals with `CardData` objects, an interface representing card-type specific data (HID, ISO14443A, etc.).
 
 
 # Actions
 
-All the action initiating methods are static and so can be called from wherever you have a `Context` handy (activity, etc.). They all return an *operation ID*, an integer that can be used to correlate invocations to their corresponding result intents. This operation ID is returned in a result intent through its `CardDeviceService.EXTRA_OPERATION_ID` extra.
+All the action initiating methods are static and so can be called from wherever you have a `Context`. They all return an *operation ID*, an integer that can be used to correlate action invocations to their corresponding results. The operation ID for a given action is returned in its result broadcast intent in its `CardDeviceService.EXTRA_OPERATION_ID` extra.
 
 ## Scan for devices
 `CardDeviceService.scanForDevices(context)`
