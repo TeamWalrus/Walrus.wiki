@@ -9,31 +9,32 @@ The `CardDeviceService` handles interactions with card I/O devices. It deals wit
 * `getHumanReadableText` returns a human-readable string of the card data. This is only for display purposes; you can't write cards with this string alone.
 
 
-# Actions
+# `CardDeviceService`
+
+## Actions
 
 All the action initiating methods are static and so can be called from wherever you have a `Context`. They all return an *operation ID*, an integer that can be used to correlate action invocations to their corresponding results. The operation ID for a given action is returned in its result broadcast intent in its `CardDeviceService.EXTRA_OPERATION_ID` extra.
 
-## Scan for devices
+### Scan for devices
 `CardDeviceService.scanForDevices(context)`
 
 If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHANGE` broadcast intent is sent (per addition/removal) with the following extras:
 - `CardDeviceService.EXTRA_DEVICE_WAS_ADDED`, type `boolean`: whether or not the device was added or removed.
 - `CardDeviceService.EXTRA_DEVICE_NAME`, type `String`: friendly device name.
 
-## Read a card
+### Read a card
 `CardDeviceService.startCardDataRead(context)`
 
 Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
 
-## Write a card
+### Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
 Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_WRITE_RESULT`, type `boolean`: whether or not the write succeeded.
 
-
-# Getting Results
+## Getting Results
 
 Results are returned through broadcast intents, so you'll need to register a receiver like this:
 
