@@ -25,7 +25,7 @@ If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHA
 ### Read a card
 `CardDeviceService.startCardDataRead(context)`
 
-Returns an operation ID.
+Reads a `CardData` from a card device. Returns an operation ID.
 
 Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
@@ -33,7 +33,7 @@ Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast int
 ### Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
-Returns an operation ID.
+Writes a `CardData` to a card device. Returns an operation ID.
 
 Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_WRITE_RESULT`, type `boolean`: whether or not the write succeeded.
