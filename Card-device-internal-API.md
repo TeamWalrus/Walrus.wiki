@@ -1,4 +1,4 @@
-The `CardDeviceService` deals with interactions with card I/O devices. It deals with `CardData` objects, which is an interface representing card-type specific data (HID, Mifare, etc.).
+The `CardDeviceService` handles interactions with card I/O devices. It deals with `CardData` objects; an interface representing card-type specific data (HID, ISO14443A, etc.).
 
 
 # Actions
