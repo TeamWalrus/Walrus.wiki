@@ -1,4 +1,4 @@
-The `CardDeviceService` handles interactions with card I/O devices. It deals with `CardData` objects, an interface representing card-type specific data (HID, ISO14443A, etc.).
+The `CardDeviceService` handles interactions with card I/O devices. It deals with `CardData` objects.
 
 
 # Actions
@@ -55,6 +55,8 @@ All result intents have the `CardDeviceService.EXTRA_OPERATION_ID` extra, descri
 
 
 # `CardData` Objects
+
+`CardData` is an interface representing card-type specific data (HID, ISO14443A, etc.). There are specific subclasses for each type of card (or so).
 
 * `getType` returns a human-readable description of the card type.
 * `getHumanReadableText` returns a human-readable string of the card data. This is only for display purposes; you can't write cards with this string alone.
