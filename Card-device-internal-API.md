@@ -13,7 +13,7 @@ The `CardDeviceService` handles interactions with card I/O devices. It deals wit
 
 ## Actions
 
-All the action initiating methods are static and so can be called from wherever you have a `Context`. They all return an *operation ID*, a unique integer that can be used to correlate action invocations to their corresponding results. The operation ID for a given action is returned in its result broadcast intent in its `CardDeviceService.EXTRA_OPERATION_ID` extra.
+All the action initiating methods are static and so can be called from wherever you have a `Context`. Some return an *operation ID*, a unique integer that can be used to correlate their invocation to their corresponding results broadcast intent through its `CardDeviceService.EXTRA_OPERATION_ID` extra.
 
 ### Scan for devices
 `CardDeviceService.scanForDevices(context)`
@@ -25,11 +25,15 @@ If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHA
 ### Read a card
 `CardDeviceService.startCardDataRead(context)`
 
+Returns an operation ID.
+
 Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
 
 ### Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
+
+Returns an operation ID.
 
 Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent with the following extras:
 - `CardDeviceService.EXTRA_CARD_WRITE_RESULT`, type `boolean`: whether or not the write succeeded.
@@ -63,5 +67,3 @@ intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
 intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
 LocalBroadcastManager.getInstance(this).registerReceiver(broadcastReceiver, intentFilter);
 ```
-
-All result intents have the `CardDeviceService.EXTRA_OPERATION_ID` extra, described above.
