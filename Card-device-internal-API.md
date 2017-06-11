@@ -11,19 +11,19 @@ All the action initiating methods are static and so can be called from wherever 
 ## Read a card
 `CardDeviceService.startCardDataRead(context)`
 
-Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` with the following extras:
-- `CardDeviceService.EXTRA_CARD_DATA`: `CardData` read (or null on error)
+Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent with the following extras:
+- `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
 
 ## Write a card
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
-Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` with the following extras:
-- `CardDeviceService.EXTRA_CARD_WRITE_RESULT`: `boolean` whether or not the write succeeded.
+Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent with the following extras:
+- `CardDeviceService.EXTRA_CARD_WRITE_RESULT`, type `boolean`: whether or not the write succeeded.
 
 
 # Getting Results
 
-Results are returned as broadcast messages, so you'll need to register a receiver like this:
+Results are returned through broadcast intents, so you'll need to register a receiver like this:
 
 ```java
 // In your activity:
