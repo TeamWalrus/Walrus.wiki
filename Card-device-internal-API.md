@@ -44,7 +44,7 @@ private BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
         }
 };
 
-// In your onCreate, etc.:
+// In your onCreate or whatever:
 IntentFilter intentFilter = new IntentFilter();
 intentFilter.addAction(CardDeviceService.ACTION_DEVICE_CHANGE);
 intentFilter.addAction(CardDeviceService.ACTION_READ_CARD_DATA_RESULT);
