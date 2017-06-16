@@ -16,6 +16,7 @@ The `CardDeviceService` handles interactions with card I/O devices. It deals wit
 All the action initiating methods are static and so can be called from wherever you have a `Context`. Some return an *operation ID*, a unique integer that can be used to correlate their invocation to their corresponding results broadcast intent through its `CardDeviceService.EXTRA_OPERATION_ID` extra.
 
 ### Scan for devices
+
 `CardDeviceService.scanForDevices(context)`
 
 If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHANGE` broadcast intent is sent (per addition/removal) with the following extras:
@@ -23,6 +24,7 @@ If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHA
 - `CardDeviceService.EXTRA_DEVICE_NAME`, type `String`: friendly device name.
 
 ### Read a card
+
 `CardDeviceService.startCardDataRead(context)`
 
 Reads a `CardData` from a card device. Returns an operation ID.
@@ -31,6 +33,7 @@ Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast int
 - `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
 
 ### Write a card
+
 `CardDeviceService.startCardDataWrite(context, cardData)`
 
 Writes a `CardData` to a card device. Returns an operation ID.
