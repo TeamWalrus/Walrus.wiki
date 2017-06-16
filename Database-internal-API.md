@@ -16,6 +16,8 @@ These represent a single card, and include:
 
 # `DatabaseHelper`
 
+The `DatabaseHelper` is a [ORMLite](http://ormlite.com/) wrapper around Android's [SQLite](https://www.sqlite.org/) database functionality.
+
 ## Actions
 
 The CRUD and associated actions are:
