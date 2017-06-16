@@ -18,7 +18,7 @@ These represent a single card, and include:
 
 ## Actions
 
-The CRUD actions are:
+The CRUD and associated actions are:
 
 ### Add card to database (Create)
 
