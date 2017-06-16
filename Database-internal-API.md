@@ -12,3 +12,20 @@ These represent a single card, and include:
 * Details (editable)
 * Tags (editable)
 * Photo (editable)
+
+
+# `DatabaseHelper`
+
+## Actions
+
+The CRUD actions are:
+
+### Add card to database (Create)
+
+### Find card in database (Read)
+
+### Update card in database (Update)
+
+### Delete card from database (Delete)
+
+### Enumerate cards in database
