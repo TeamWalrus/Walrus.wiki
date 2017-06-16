@@ -2,6 +2,8 @@
 - Single app for card read/writers, generic.
     - Chameleon Mini
     - Proxmark 3
+    - Magspoof (output only)
+    - USB serial magstripe reader/writers
     - ???
 - Support only CDC class USB serial devices
 - Use cases:
