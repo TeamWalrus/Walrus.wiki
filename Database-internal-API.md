@@ -27,7 +27,9 @@ The former is preferred.
 
 ## Actions
 
-The CRUD and associated actions are supported through the Data Access Objects (DAOs) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs. In addition, a summary of `Card` object specific usage through its DAO (given by `getCardDAO`) is as follows:
+The CRUD and associated actions are supported through the Data Access Objects (DAOs) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs.
+
+To make this more concrete, here's a summary of `Card` object specific usage through its DAO (given by `getCardDAO`):
 
 ### Add card to database (Create)
 
