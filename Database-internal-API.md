@@ -27,14 +27,66 @@ The former is preferred.
 
 ## Actions
 
-The CRUD and associated actions are:
+The CRUD and associated actions are supported through the Data Access Objects (DAOs) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs. In addition, a summary of `Card` object specific usage through its DAO (given by `getCardDAO`) is as follows:
 
 ### Add card to database (Create)
 
+```java
+Card card = /* ... */;
+try {
+    getHelper().getCardDao().create(card);
+    // After this call, card.id is valid
+} catch (SQLException e) {
+    // Handle failure
+}
+```
+
 ### Find card in database (Read)
+
+```java
+try {
+    Card card = getHelper().getCardDao().queryForId(123);
+    if (card == null) {
+        // Handle card not found
+    }
+} catch (SQLException e) {
+    // Handle failure
+}
+```
 
 ### Update card in database (Update)
 
+```java
+Card card = /* ... */;
+try {
+    getHelper().getCardDao().update(card);
+} catch (SQLException e) {
+    // Handle failure
+}
+```
+
 ### Delete card from database (Delete)
 
+```java
+Card card = /* ... */;
+try {
+    getHelper().getCardDao().delete(card);
+} catch (SQLException e) {
+    // Handle failure
+}
+```
+
 ### Enumerate cards in database
+
+Note the important caveat given in the [ORMLite documentation](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) about not exiting while iterating over a Dao.
+ 
+```java
+CloseableWrappedIterable<Card> wrappedIterable = getHelper().getCardDao().getWrappedIterable();
+try {
+    for (Card card : wrappedIterable) {
+        // ...
+    }
+} finally {
+    wrappedIterable.close();
+}
+```
