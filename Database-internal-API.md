@@ -26,9 +26,9 @@ An `Activity` that uses `DatabaseHelper` must do so either by:
 The former is preferred. 
 
 ## Actions
-[CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and associated actions are supported through the Data Access Objects (DAOs) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs.
+[CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and associated actions are supported through the [Data Access Objects (DAOs)](https://en.wikipedia.org/wiki/Data_access_object) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs.
 
-To make this more concrete, here's a summary of `Card` object specific usage through its DAO (given by `getCardDAO`):
+To make this more concrete, here's a summary of `Card` object specific usage through its DAO (given by `getCardDao`):
 
 ### Add card to database (Create)
 
