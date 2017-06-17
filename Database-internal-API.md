@@ -5,13 +5,14 @@ The `DatabaseHelper` class handles interactions with the application database. I
 
 These represent a single card, and include:
 
+* ID (used for database purposes)
 * Name (editable)
 * `CardData` (see [[here|Card device internal API#carddata-objects]]) (editable - through set card data dialog (TODO))
-* Date acquired
-* Location acquired (editable - through map UI)
-* Details (editable)
-* Tags (editable)
-* Photo (editable)
+* Date acquired (TODO)
+* Location acquired (editable - through map UI) (TODO)
+* Details (editable) (TODO)
+* Tags (editable) (TODO)
+* Photo (editable) (TODO)
 
 
 # `DatabaseHelper`
