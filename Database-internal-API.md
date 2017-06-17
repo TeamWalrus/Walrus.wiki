@@ -79,7 +79,7 @@ try {
 
 ### Enumerate cards in database
 
-Taking the important caveat given in the [ORMLite documentation](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) about not exiting while iterating over a DAO in mind, we can do the following:
+Taking the important caveat given in the [ORMLite documentation](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) about not exiting while iterating over a DAO in mind, we can do the following (ugh):
  
 ```java
 CloseableWrappedIterable<Card> wrappedIterable = null;
