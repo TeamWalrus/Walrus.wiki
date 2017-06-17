@@ -79,15 +79,22 @@ try {
 
 ### Enumerate cards in database
 
-Note the important caveat given in the [ORMLite documentation](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) about not exiting while iterating over a Dao.
+Taking the important caveat given in the [ORMLite documentation](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) about not exiting while iterating over a DAO in mind, we can do the following:
  
 ```java
-CloseableWrappedIterable<Card> wrappedIterable = getHelper().getCardDao().getWrappedIterable();
+CloseableWrappedIterable<Card> wrappedIterable = null;
 try {
+    wrappedIterable = getHelper().getCardDao().getWrappedIterable();
     for (Card card : wrappedIterable) {
         // ...
     }
+} catch (SQLException e) {
+
 } finally {
-    wrappedIterable.close();
+    try {
+        if (wrappedIterable != null)
+            wrappedIterable.close();
+    } catch (IOException e) {
+    }
 }
 ```
