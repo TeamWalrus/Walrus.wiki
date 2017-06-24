@@ -20,8 +20,8 @@ All the action initiating methods are static and so can be called from wherever 
 `CardDeviceService.scanForDevices(context)`
 
 If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHANGE` broadcast intent is sent (per addition/removal) with the following extras:
-- `CardDeviceService.EXTRA_DEVICE_WAS_ADDED`, type `boolean`: whether or not the device was added or removed.
-- `CardDeviceService.EXTRA_DEVICE_NAME`, type `String`: friendly device name.
+- `CardDeviceService.EXTRA_DEVICE_WAS_ADDED`, type `boolean`: Whether or not the device was added or removed.
+- `CardDeviceService.EXTRA_DEVICE_NAME`, type `String`: Friendly device name.
 
 ### Read a card
 
@@ -29,8 +29,9 @@ If devices are found to be added/removed, a `CardDeviceService.ACTION_DEVICE_CHA
 
 Reads a `CardData` from a card device. Returns an operation ID.
 
-Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent with the following extras:
-- `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: read result (or null on error).
+Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast intent including one of the following extras:
+- `CardDeviceService.EXTRA_CARD_DATA`, type `CardData`: Read card data.
+- `CardDeviceService.EXTRA_OPERATION_ERROR`, type `String`: Failure reason.
 
 ### Write a card
 
@@ -38,8 +39,8 @@ Returns data in a `CardDeviceService.ACTION_READ_CARD_DATA_RESULT` broadcast int
 
 Writes a `CardData` to a card device. Returns an operation ID.
 
-Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent with the following extras:
-- `CardDeviceService.EXTRA_CARD_WRITE_RESULT`, type `boolean`: whether or not the write succeeded.
+Returns data in a `CardDeviceService.ACTION_WRITE_CARD_DATA_RESULT` broadcast intent potentially including the following extra:
+- `CardDeviceService.EXTRA_OPERATION_ERROR`, type `String`: Failure reason. (If does not exist, write succeeded.)
 
 ## Getting Results
 
