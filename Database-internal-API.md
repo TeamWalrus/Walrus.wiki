@@ -99,3 +99,13 @@ try {
     }
 }
 ```
+
+### Get count of cards in database
+
+```java
+try {
+    long count = getHelper().getCardDao().countOf();
+} catch (SQLException e) {
+    // Handle failure
+}
+```
