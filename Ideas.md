@@ -21,5 +21,6 @@
 - Can then "reverse brute force" a card reader by making it BF through list of cards ordered by capture location distance
 - Vibrate (optional) on card read (for brute force / continuous mode)
 - ^ Do you mean put the reader in continuous read mode and vibrate when u get a read? I imagine this being useful if doing a job where you not sure when you will get a clone of someones card. you have the cloner on continuous scan and it gives you some feedback to let you know u have a read? Or is that not what you mean?
+- Should capture multiple locations where seen in "red team" mode (and map them all), for better "reverse brute force" mode
 - Maybe a duplicate card button if you want to duplicate an existing card to use the site code or building code and change the uid manually? Could allow you to try a few cards up / down of your current uid? Bit of a manual bruteforce to try get access to a different room.
 - A site code brute forcer, set a manual uid and try bf valid site codes?
