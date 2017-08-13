@@ -24,3 +24,4 @@
 - Should capture multiple locations where seen in "red team" mode (and map them all), for better "reverse brute force" mode
 - Maybe a duplicate card button if you want to duplicate an existing card to use the site code or building code and change the uid manually? Could allow you to try a few cards up / down of your current uid? Bit of a manual bruteforce to try get access to a different room.
 - A site code brute forcer, set a manual uid and try bf valid site codes?
+- Auto-detect card type mode (via ie. Proxmark card search mode)
