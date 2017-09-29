@@ -35,24 +35,16 @@ To make this more concrete, here's a summary of `Card` object specific usage thr
 
 ```java
 Card card = /* ... */;
-try {
-    getHelper().getCardDao().create(card);
-    // After this call, card.id is valid
-} catch (SQLException e) {
-    // Handle failure
-}
+getHelper().getCardDao().create(card);
+// After this call, card.id is valid
 ```
 
 ### Find card in database (Read)
 
 ```java
-try {
-    Card card = getHelper().getCardDao().queryForId(123);
-    if (card == null) {
-        // Handle card not found
-    }
-} catch (SQLException e) {
-    // Handle failure
+Card card = getHelper().getCardDao().queryForId(123);
+if (card == null) {
+    // Handle card not found
 }
 ```
 
@@ -60,22 +52,14 @@ try {
 
 ```java
 Card card = /* ... */;
-try {
-    getHelper().getCardDao().update(card);
-} catch (SQLException e) {
-    // Handle failure
-}
+getHelper().getCardDao().update(card);
 ```
 
 ### Delete card from database (Delete)
 
 ```java
 Card card = /* ... */;
-try {
-    getHelper().getCardDao().delete(card);
-} catch (SQLException e) {
-    // Handle failure
-}
+getHelper().getCardDao().delete(card);
 ```
 
 ### Enumerate cards in database
@@ -89,8 +73,6 @@ try {
     for (Card card : wrappedIterable) {
         // ...
     }
-} catch (SQLException e) {
-
 } finally {
     try {
         if (wrappedIterable != null)
@@ -103,9 +85,5 @@ try {
 ### Get count of cards in database
 
 ```java
-try {
-    long count = getHelper().getCardDao().countOf();
-} catch (SQLException e) {
-    // Handle failure
-}
+long count = getHelper().getCardDao().countOf();
 ```
