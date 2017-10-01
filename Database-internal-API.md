@@ -9,7 +9,7 @@ These represent a single card, and include:
 * Name (editable)
 * `CardData` (see [[here|Card device internal API#carddata-objects]]) (editable - through set card data dialog (TODO))
 * Date created
-* Location acquired (editable - through map UI) (TODO)
+* Location acquired (editable - through map UI)
 * Details (editable)
 * Tags (editable) (TODO)
 * Photo (editable) (TODO)
