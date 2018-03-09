@@ -19,12 +19,7 @@ These represent a single card, and include:
 
 The `DatabaseHelper` is a [ORMLite](http://ormlite.com/) wrapper around Android's [SQLite](https://www.sqlite.org/) database functionality.
 
-An `Activity` that uses `DatabaseHelper` must do so either by:
-
-* Extending from `OrmLiteBaseActivity<DatabaseHelper>` and using `getHelper()` to get an instance of the `DatabaseHelper`, or
-* Using `OpenHelperManager` to get (and release) an instance of `DatabaseHelper`. See [here](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_4.html#Android-Basics).
-
-The former is preferred. 
+An `Activity` that uses `DatabaseHelper` must do so either by extending from `OrmLiteBaseAppCompatActivity` and using `getHelper()` to get an instance of the `DatabaseHelper`.
 
 ## Actions
 [CRUD](https://en.wikipedia.org/wiki/Create,_read,_update_and_delete) and associated actions are supported through the [Data Access Objects (DAOs)](https://en.wikipedia.org/wiki/Data_access_object) the `DatabaseHelper` exposes. ORMLite has [summary](http://ormlite.com/javadoc/ormlite-core/doc-files/ormlite_2.html#DAO-Usage) and [complete](http://ormlite.com/javadoc/ormlite-core/index.html?com/j256/ormlite/dao/Dao.html) documentation on the use of ORMLite DAOs.
