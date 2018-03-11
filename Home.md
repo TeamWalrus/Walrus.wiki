@@ -1,3 +1,3 @@
-Welcome to the Walrus wiki!
+Welcome to the Walrus GitHub wiki!
 
-There's not a lot to see here yet unfortunately; check out the website instead: http://project-walrus.io
+This should only contain information relevant to development; user-facing documentation etc. should be on the website instead: http://project-walrus.io
