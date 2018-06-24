@@ -1,3 +1,10 @@
+# Warning
+<img src="https://img.shields.io/badge/maintained%3F-no-red.svg"/>
+
+This document is deprecated.
+***
+
+
 The `DatabaseHelper` class handles interactions with the application database. It deals with `Card` objects.
 
 
